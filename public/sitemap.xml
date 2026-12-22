@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://agrigrow.example.vn/</loc><priority>1.0</priority></url>
+  <url><loc>https://agrigrow.example.vn/about</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/products</loc><priority>0.9</priority></url>
+  <url><loc>https://agrigrow.example.vn/solutions</loc><priority>0.9</priority></url>
+  <url><loc>https://agrigrow.example.vn/crops</loc><priority>0.9</priority></url>
+  <url><loc>https://agrigrow.example.vn/technology</loc><priority>0.7</priority></url>
+  <url><loc>https://agrigrow.example.vn/factory</loc><priority>0.7</priority></url>
+  <url><loc>https://agrigrow.example.vn/quality</loc><priority>0.7</priority></url>
+  <url><loc>https://agrigrow.example.vn/dealers</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/partnership</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/dealer-register</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/tools</loc><priority>0.9</priority></url>
+  <url><loc>https://agrigrow.example.vn/academy</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/news</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/downloads</loc><priority>0.7</priority></url>
+  <url><loc>https://agrigrow.example.vn/shop</loc><priority>0.9</priority></url>
+  <url><loc>https://agrigrow.example.vn/quotation</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/traceability</loc><priority>0.8</priority></url>
+  <url><loc>https://agrigrow.example.vn/contact</loc><priority>0.7</priority></url>
+</urlset>

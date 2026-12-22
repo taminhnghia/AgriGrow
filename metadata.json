@@ -1,0 +1,6 @@
+{
+  "name": "AGRI GROW — Nền tảng Nông nghiệp Thông minh",
+  "description": "Dinh dưỡng chuẩn. Mùa vàng bền vững. Nền tảng doanh nghiệp phân bón kết hợp catalogue sản phẩm, giải pháp dinh dưỡng cây trồng, công cụ nhà nông, cổng đại lý B2B và quản trị CRM.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

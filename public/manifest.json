@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "AGRI GROW — Nông nghiệp Thông minh",
+  "short_name": "AGRI GROW",
+  "description": "Dinh dưỡng chuẩn. Mùa vàng bền vững. Catalogue phân bón, giải pháp cây trồng, công cụ nhà nông và cổng đại lý.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F2",
+  "theme_color": "#174D35",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
