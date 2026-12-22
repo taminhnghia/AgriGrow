@@ -83,11 +83,31 @@ html.font-large {
 @keyframes menu-drop-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.985);
+    transform: translate3d(0, 10px, 0) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -110,7 +130,56 @@ html.font-large {
 }
 
 .animate-menu-in {
-  animation: menu-drop-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: menu-drop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.animate-menu-item {
+  animation: menu-item-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdrop-fade-in 0.2s ease both;
+}
+
+.nav-link-bar {
+  position: relative;
+}
+
+.nav-link-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--brand-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-bar:hover::after,
+.nav-link-bar[data-open='true']::after,
+.nav-link-bar[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+.mega-tile {
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mega-tile:hover {
+  transform: translate3d(2px, -2px, 0);
+  background-color: var(--surface-canvas);
+  border-color: rgba(23, 77, 53, 0.28);
+  box-shadow: 0 10px 22px -16px rgba(23, 77, 53, 0.32);
 }
 
 .animate-marquee {
@@ -185,6 +254,8 @@ html.font-large {
   .animate-hero-drift,
   .animate-hero-enter,
   .animate-menu-in,
+  .animate-menu-item,
+  .animate-backdrop-in,
   .animate-marquee {
     animation: none !important;
   }

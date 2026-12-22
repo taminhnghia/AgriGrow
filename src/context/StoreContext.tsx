@@ -255,20 +255,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [state]);
 
-  // Apply dynamic branding CSS custom properties & font scale
+  // Apply dynamic branding CSS custom properties, lang attribute & font scale
   useEffect(() => {
     const root = document.documentElement;
+    root.lang = state.locale;
     root.style.setProperty('--brand-primary', state.branding.primaryColor);
     root.style.setProperty('--brand-secondary', state.branding.secondaryColor);
     root.style.setProperty('--brand-gold', state.branding.goldColor);
     root.style.setProperty('--brand-earth', state.branding.earthColor);
-    document.title = `${state.branding.brandName} — ${state.branding.tagline}`;
+    document.title = `${state.branding.brandName} — ${state.locale === 'en' ? 'Precision nutrition. Sustainable golden harvests.' : state.branding.tagline}`;
     if (state.largeText) {
       root.classList.add('font-large');
     } else {
       root.classList.remove('font-large');
     }
-  }, [state.branding, state.largeText]);
+  }, [state.branding, state.largeText, state.locale]);
 
   // Check backend health capability
   useEffect(() => {
