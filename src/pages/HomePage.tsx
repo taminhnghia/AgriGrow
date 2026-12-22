@@ -13,7 +13,19 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { MediaFrame } from '../components/common/MediaFrame';
+import { AnimatedCounter, Reveal } from '../components/common/Motion';
 import { formatVND } from '../utils/calculations';
+
+const MARQUEE_ITEMS = [
+  '15 danh mục phân bón chuẩn hóa',
+  '40 sản phẩm mẫu DEMO',
+  '25 giải pháp theo cây trồng',
+  '10 công cụ nông nghiệp thông minh',
+  'Cổng thông tin đại lý B2B',
+  'CRM Pipeline 8 giai đoạn',
+  'Truy xuất mã lô QR Code',
+  'Powered by NEXO ONE',
+];
 
 export const HomePage: React.FC = () => {
   const { branding, categories, products, crops, trials, dealers, articles, createLead } = useStore();
@@ -44,15 +56,17 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <main>
-      {/* Section 01: Hero Banner */}
+    <main className="overflow-x-clip">
+      {/* Section 01: Hero Banner with slow Ken Burns drift & staggered entrance */}
       <section className="relative overflow-hidden bg-[#174D35] text-white">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden">
           <MediaFrame
             mediaKey="hero"
             aspectClass="h-full w-full"
             loading="eager"
+            fetchPriority="high"
             className="h-full w-full rounded-none"
+            imgClassName="animate-hero-drift"
           />
           <div
             className="absolute inset-0"
@@ -62,42 +76,71 @@ export const HomePage: React.FC = () => {
             }}
           />
         </div>
-        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 lg:min-h-[600px] lg:px-8">
-          <p className="text-sm font-medium text-[#D6A84B]">
+        <div className="relative mx-auto flex min-h-[520px] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[600px] lg:px-8">
+          <p
+            className="animate-hero-enter text-sm font-medium text-[#D6A84B]"
+            style={{ animationDelay: '40ms' }}
+          >
             {branding.brandName} · {branding.tagline}
           </p>
           <h1
-            className="mt-4 max-w-3xl text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[54px]"
-            style={{ textWrap: 'balance' }}
+            className="animate-hero-enter mt-4 max-w-3xl text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[54px]"
+            style={{ textWrap: 'balance', animationDelay: '130ms' }}
           >
             {branding.heroHeadline}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F7F8F2]/88 sm:text-lg">
+          <p
+            className="animate-hero-enter mt-5 max-w-2xl text-base leading-relaxed text-[#F7F8F2]/88 sm:text-lg"
+            style={{ animationDelay: '220ms' }}
+          >
             {branding.heroSubheadline}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            className="animate-hero-enter mt-8 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: '320ms' }}
+          >
             <Link
               to="/products"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#D6A84B] px-6 py-3 text-sm font-semibold text-[#17251D] transition-opacity hover:opacity-90 whitespace-nowrap"
+              className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#D6A84B] px-6 py-3 text-sm font-semibold text-[#17251D] hover:opacity-90 whitespace-nowrap"
             >
               Khám phá sản phẩm
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               to="/crops"
-              className="inline-flex min-h-[48px] items-center rounded-lg border border-white/40 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20 whitespace-nowrap"
+              className="btn-press inline-flex min-h-[48px] items-center rounded-lg border border-white/40 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-xs hover:bg-white/20 whitespace-nowrap"
             >
               Tìm giải pháp cây trồng
             </Link>
             <Link
               to="/dealer-register"
-              className="inline-flex min-h-[48px] items-center px-4 py-3 text-sm font-medium text-[#F7F8F2] underline underline-offset-4 hover:text-[#D6A84B] whitespace-nowrap"
+              className="inline-flex min-h-[48px] items-center px-4 py-3 text-sm font-medium text-[#F7F8F2] underline underline-offset-4 transition-colors hover:text-[#D6A84B] whitespace-nowrap"
             >
               Trở thành đại lý
             </Link>
           </div>
+          <p
+            className="animate-hero-enter mt-8 text-xs font-medium text-[#F7F8F2]/75"
+            style={{ animationDelay: '420ms' }}
+          >
+            Powered by NEXO ONE · Nền tảng số hóa doanh nghiệp nông nghiệp
+          </p>
         </div>
       </section>
+
+      {/* Smooth Continuous Marquee Strip */}
+      <div className="overflow-hidden border-b border-[#DDE2D3] bg-[#103A27] py-3 text-[#F7F8F2]">
+        <div className="animate-marquee items-center gap-10 pr-10 text-xs font-medium tracking-wide">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="inline-flex items-center gap-10 whitespace-nowrap">
+              <span className={item.includes('NEXO ONE') ? 'text-[#D6A84B] font-semibold' : ''}>
+                {item}
+              </span>
+              <span aria-hidden="true" className="text-[#D6A84B]/60">·</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* Section 02: Quick Navigation */}
       <section className="border-b border-[#DDE2D3] bg-white">
@@ -110,30 +153,31 @@ export const HomePage: React.FC = () => {
               { to: '/dealers', icon: MapPin, title: 'Tìm đại lý', sub: '20 điểm bán mẫu' },
               { to: '/tools', icon: Calculator, title: 'Công cụ nhà nông', sub: 'Tính toán & nhật ký' },
               { to: '/traceability', icon: QrCode, title: 'Tra cứu sản phẩm', sub: 'Quét mã lô QR' },
-            ].map((item) => {
+            ].map((item, i) => {
               const Icon = item.icon;
               return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="group flex flex-col items-start rounded-lg border border-[#DDE2D3] bg-[#F7F8F2]/60 p-4 transition-colors hover:border-[#174D35] hover:bg-white"
-                >
-                  <Icon className="h-5 w-5 text-[#174D35]" />
-                  <span className="mt-3 text-sm font-semibold text-[#17251D] group-hover:text-[#174D35]">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 text-xs text-[#68776D]">{item.sub}</span>
-                </Link>
+                <Reveal key={item.to} delayMs={i * 55}>
+                  <Link
+                    to={item.to}
+                    className="card-interactive group flex h-full flex-col items-start rounded-lg border border-[#DDE2D3] bg-[#F7F8F2]/60 p-4 hover:bg-white"
+                  >
+                    <Icon className="h-5 w-5 text-[#174D35] transition-transform duration-300 group-hover:scale-110" />
+                    <span className="mt-3 text-sm font-semibold text-[#17251D] group-hover:text-[#174D35]">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 text-xs text-[#68776D]">{item.sub}</span>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Section 03: Company Intro */}
+      {/* Section 03: Company Intro + Animated System Counters */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
-          <div className="flex flex-col justify-center lg:col-span-6">
+          <Reveal direction="left" className="flex flex-col justify-center lg:col-span-6">
             <p className="text-xs font-semibold text-[#4F8A46]">Về {branding.brandName}</p>
             <h2
               className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl"
@@ -169,81 +213,111 @@ export const HomePage: React.FC = () => {
             <div className="mt-7">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline"
               >
-                Tìm hiểu thêm về doanh nghiệp <ArrowRight className="h-4 w-4" />
+                Tìm hiểu thêm về doanh nghiệp{' '}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
-          </div>
-          <div className="lg:col-span-6">
+          </Reveal>
+          <Reveal direction="right" delayMs={120} className="lg:col-span-6">
             <MediaFrame
               mediaKey="factory"
               aspectClass="aspect-[4/3] lg:h-full"
-              className="rounded-xl border border-[#DDE2D3]"
+              className="group rounded-xl border border-[#DDE2D3]"
+              imgClassName="group-hover:scale-105"
             />
-          </div>
+          </Reveal>
         </div>
+
+        {/* Live System Numbers (real counts from DEMO master data) */}
+        <Reveal delayMs={100}>
+          <div className="mt-12 grid grid-cols-2 gap-4 rounded-xl border border-[#DDE2D3] bg-white p-6 md:grid-cols-4 md:divide-x md:divide-[#EFF1E8]">
+            {[
+              { target: categories.length, suffix: '+', label: 'Danh mục phân bón mẫu' },
+              { target: products.length, suffix: '', label: 'Sản phẩm DEMO đã số hóa' },
+              { target: crops.length, suffix: '', label: 'Loại cây trồng có quy trình' },
+              { target: dealers.length, suffix: '', label: 'Đại lý phân phối mẫu' },
+            ].map((stat, idx) => (
+              <div key={stat.label} className={idx > 0 ? 'md:pl-6' : ''}>
+                <p className="font-mono text-2xl font-bold text-[#174D35] sm:text-3xl">
+                  <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                </p>
+                <p className="mt-1 text-xs text-[#68776D]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Section 04: Featured Product Categories & Products */}
       <section className="border-y border-[#DDE2D3] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold text-[#4F8A46]">Catalogue sản phẩm DEMO</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-                Danh mục phân bón nổi bật
-              </h2>
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold text-[#4F8A46]">Catalogue sản phẩm DEMO</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                  Danh mục phân bón nổi bật
+                </h2>
+              </div>
+              <Link
+                to="/products"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline whitespace-nowrap"
+              >
+                Xem tất cả {products.length} sản phẩm{' '}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline whitespace-nowrap"
-            >
-              Xem tất cả 40 sản phẩm <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </Reveal>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {categories.slice(0, 5).map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/products?category=${cat.id}`}
-                className="rounded-lg border border-[#DDE2D3] bg-[#F7F8F2] p-4 transition-colors hover:border-[#174D35] hover:bg-white"
-              >
-                <p className="text-sm font-semibold text-[#17251D]">{cat.name}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-[#68776D]">{cat.shortDesc}</p>
-              </Link>
+            {categories.slice(0, 5).map((cat, i) => (
+              <Reveal key={cat.id} delayMs={i * 55}>
+                <Link
+                  to={`/products?category=${cat.id}`}
+                  className="card-interactive block h-full rounded-lg border border-[#DDE2D3] bg-[#F7F8F2] p-4 hover:bg-white"
+                >
+                  <p className="text-sm font-semibold text-[#17251D]">{cat.name}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#68776D]">{cat.shortDesc}</p>
+                </Link>
+              </Reveal>
             ))}
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <Link
-                key={product.id}
-                to={`/products/${product.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#DDE2D3] bg-white transition-transform hover:-translate-y-0.5"
-              >
-                <MediaFrame mediaKey={product.imageKey} aspectClass="aspect-[4/3]" />
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs text-[#68776D] tabular-nums">
-                    {product.sku} · {product.form} · {product.applicationMethod}
-                  </p>
-                  <h3 className="mt-2 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm text-[#4A5A50]">
-                    {product.shortDesc}
-                  </p>
-                  <div className="mt-auto flex items-center justify-between border-t border-[#EFF1E8] pt-4">
-                    <span className="font-mono text-sm font-semibold text-[#174D35] tabular-nums">
-                      {branding.showPublicPrices
-                        ? formatVND(product.retailPrice)
-                        : 'Liên hệ báo giá'}
-                    </span>
-                    <span className="text-xs font-medium text-[#4A5A50]">{product.packaging}</span>
+            {featuredProducts.map((product, i) => (
+              <Reveal key={product.id} delayMs={(i % 3) * 80}>
+                <Link
+                  to={`/products/${product.slug}`}
+                  className="card-interactive group flex h-full flex-col overflow-hidden rounded-xl border border-[#DDE2D3] bg-white"
+                >
+                  <MediaFrame
+                    mediaKey={product.imageKey}
+                    aspectClass="aspect-[4/3]"
+                    imgClassName="group-hover:scale-105"
+                  />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs text-[#68776D] tabular-nums">
+                      {product.sku} · {product.form} · {product.applicationMethod}
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-[#4A5A50]">
+                      {product.shortDesc}
+                    </p>
+                    <div className="mt-auto flex items-center justify-between border-t border-[#EFF1E8] pt-4">
+                      <span className="font-mono text-sm font-semibold text-[#174D35] tabular-nums">
+                        {branding.showPublicPrices
+                          ? formatVND(product.retailPrice)
+                          : 'Liên hệ báo giá'}
+                      </span>
+                      <span className="text-xs font-medium text-[#4A5A50]">{product.packaging}</span>
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -251,39 +325,47 @@ export const HomePage: React.FC = () => {
 
       {/* Section 05: Crop Solutions */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold text-[#4F8A46]">Trung tâm giải pháp cây trồng</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-              Chọn cây trồng để xem khung dinh dưỡng
-            </h2>
+        <Reveal>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold text-[#4F8A46]">Trung tâm giải pháp cây trồng</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                Chọn cây trồng để xem khung dinh dưỡng
+              </h2>
+            </div>
+            <Link
+              to="/crops"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline whitespace-nowrap"
+            >
+              Tất cả {crops.length} cây trồng{' '}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
-          <Link
-            to="/crops"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174D35] hover:underline whitespace-nowrap"
-          >
-            Tất cả 25 cây trồng <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        </Reveal>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredCrops.map((crop) => (
-            <Link
-              key={crop.id}
-              to={`/crops/${crop.slug}`}
-              className="group overflow-hidden rounded-xl border border-[#DDE2D3] bg-white transition-colors hover:border-[#174D35]"
-            >
-              <MediaFrame mediaKey={crop.imageKey} aspectClass="aspect-[4/3]" />
-              <div className="p-4">
-                <p className="text-xs text-[#68776D]">{crop.group}</p>
-                <h3 className="mt-1 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
-                  {crop.name}
-                </h3>
-                <p className="mt-1 text-xs text-[#4A5A50]">
-                  {crop.stages.length} giai đoạn sinh trưởng tham khảo
-                </p>
-              </div>
-            </Link>
+          {featuredCrops.map((crop, i) => (
+            <Reveal key={crop.id} delayMs={(i % 4) * 65}>
+              <Link
+                to={`/crops/${crop.slug}`}
+                className="card-interactive group block overflow-hidden rounded-xl border border-[#DDE2D3] bg-white"
+              >
+                <MediaFrame
+                  mediaKey={crop.imageKey}
+                  aspectClass="aspect-[4/3]"
+                  imgClassName="group-hover:scale-105"
+                />
+                <div className="p-4">
+                  <p className="text-xs text-[#68776D]">{crop.group}</p>
+                  <h3 className="mt-1 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
+                    {crop.name}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#4A5A50]">
+                    {crop.stages.length} giai đoạn sinh trưởng tham khảo
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -291,12 +373,14 @@ export const HomePage: React.FC = () => {
       {/* Section 06: Technology & Quality */}
       <section className="border-y border-[#DDE2D3] bg-[#EFF1E8] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#4F8A46]">Công nghệ & Kiểm soát chất lượng</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-              Quy trình chuẩn hóa từ nguyên liệu đến truy xuất từng lô hàng
-            </h2>
-          </div>
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold text-[#4F8A46]">Công nghệ & Kiểm soát chất lượng</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                Quy trình chuẩn hóa từ nguyên liệu đến truy xuất từng lô hàng
+              </h2>
+            </div>
+          </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
@@ -314,20 +398,22 @@ export const HomePage: React.FC = () => {
                 title: 'Gắn mã lô & Truy xuất QR',
                 desc: 'Mỗi lô thành phẩm được quản lý theo batch code, ngày sản xuất, kho xuất và tài liệu hướng dẫn đi kèm.',
               },
-            ].map((step) => (
-              <div key={step.num} className="rounded-xl border border-[#DDE2D3] bg-white p-6">
-                <p className="font-mono text-sm font-semibold text-[#D6A84B]">{step.num}</p>
-                <h3 className="mt-3 text-lg font-semibold text-[#17251D]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4A5A50]">{step.desc}</p>
-              </div>
+            ].map((step, i) => (
+              <Reveal key={step.num} delayMs={i * 90}>
+                <div className="card-interactive h-full rounded-xl border border-[#DDE2D3] bg-white p-6">
+                  <p className="font-mono text-sm font-semibold text-[#D6A84B]">{step.num}</p>
+                  <h3 className="mt-3 text-lg font-semibold text-[#17251D]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4A5A50]">{step.desc}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-6 text-sm font-semibold text-[#174D35]">
-            <Link to="/technology" className="inline-flex items-center gap-1.5 hover:underline">
-              Xem công nghệ sản xuất <ArrowRight className="h-4 w-4" />
+            <Link to="/technology" className="group inline-flex items-center gap-1.5 hover:underline">
+              Xem công nghệ sản xuất <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link to="/quality" className="inline-flex items-center gap-1.5 hover:underline">
-              Xem quản lý chất lượng <ArrowRight className="h-4 w-4" />
+            <Link to="/quality" className="group inline-flex items-center gap-1.5 hover:underline">
+              Xem quản lý chất lượng <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -336,7 +422,7 @@ export const HomePage: React.FC = () => {
       {/* Section 07: Smart Agriculture Tools */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
+          <Reveal direction="left" className="lg:col-span-5">
             <p className="text-xs font-semibold text-[#4F8A46]">Công cụ nông nghiệp thông minh</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
               Tính toán chính xác trước khi xuống giống và bón phân
@@ -347,11 +433,11 @@ export const HomePage: React.FC = () => {
             </p>
             <Link
               to="/tools"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#174D35] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#103A27]"
+              className="btn-press mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#174D35] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#103A27]"
             >
               Mở bộ công cụ ngay <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </Reveal>
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {[
               { tab: 'fertilizer', title: 'Máy tính phân bón', desc: 'Quy đổi ha, m², công, sào sang số bao và chi phí dự kiến.' },
@@ -360,15 +446,16 @@ export const HomePage: React.FC = () => {
               { tab: 'ai-doctor', title: 'Agri AI Doctor', desc: 'Gửi mô tả/ảnh lá để nhận danh sách kiểm tra bổ sung an toàn.' },
               { tab: 'soil', title: 'Cố vấn pH & đất', desc: 'Lưu kết quả xét nghiệm đất và giải thích chỉ tiêu dễ hiểu.' },
               { tab: 'diary', title: 'Nhật ký & Lịch canh tác', desc: 'Quản lý lô vườn, chi phí theo vụ và xuất file CSV.' },
-            ].map((tool) => (
-              <Link
-                key={tool.tab}
-                to={`/tools?tab=${tool.tab}`}
-                className="rounded-xl border border-[#DDE2D3] bg-white p-5 transition-colors hover:border-[#174D35]"
-              >
-                <h3 className="text-sm font-semibold text-[#17251D]">{tool.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A50]">{tool.desc}</p>
-              </Link>
+            ].map((tool, i) => (
+              <Reveal key={tool.tab} delayMs={(i % 2) * 70}>
+                <Link
+                  to={`/tools?tab=${tool.tab}`}
+                  className="card-interactive block h-full rounded-xl border border-[#DDE2D3] bg-white p-5"
+                >
+                  <h3 className="text-sm font-semibold text-[#17251D]">{tool.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A50]">{tool.desc}</p>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -377,31 +464,36 @@ export const HomePage: React.FC = () => {
       {/* Section 08: Field Trials */}
       <section className="border-y border-[#DDE2D3] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#4F8A46]">Mô hình thực nghiệm (Minh họa DEMO)</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-              Theo dõi thực địa minh bạch trước khi công bố kết quả
-            </h2>
-          </div>
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold text-[#4F8A46]">Mô hình thực nghiệm (Minh họa DEMO)</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                Theo dõi thực địa minh bạch trước khi công bố kết quả
+              </h2>
+            </div>
+          </Reveal>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {trials.slice(0, 3).map((trial) => (
-              <article
-                key={trial.id}
-                className="overflow-hidden rounded-xl border border-[#DDE2D3] bg-[#F7F8F2]"
-              >
-                <MediaFrame mediaKey={trial.imageKey} aspectClass="aspect-[4/3]" />
-                <div className="p-5">
-                  <p className="text-xs text-[#68776D]">
-                    {trial.cropName} · {trial.region}
-                  </p>
-                  <h3 className="mt-2 text-base font-semibold text-[#17251D]">{trial.title}</h3>
-                  <p className="mt-2 text-sm text-[#4A5A50]">{trial.objective}</p>
-                  <p className="mt-3 flex items-start gap-1.5 text-xs text-[#795548]">
-                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    <span>{trial.verificationNote}</span>
-                  </p>
-                </div>
-              </article>
+            {trials.slice(0, 3).map((trial, i) => (
+              <Reveal key={trial.id} delayMs={i * 80}>
+                <article className="card-interactive group overflow-hidden rounded-xl border border-[#DDE2D3] bg-[#F7F8F2]">
+                  <MediaFrame
+                    mediaKey={trial.imageKey}
+                    aspectClass="aspect-[4/3]"
+                    imgClassName="group-hover:scale-105"
+                  />
+                  <div className="p-5">
+                    <p className="text-xs text-[#68776D]">
+                      {trial.cropName} · {trial.region}
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold text-[#17251D]">{trial.title}</h3>
+                    <p className="mt-2 text-sm text-[#4A5A50]">{trial.objective}</p>
+                    <p className="mt-3 flex items-start gap-1.5 text-xs text-[#795548]">
+                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span>{trial.verificationNote}</span>
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -409,22 +501,24 @@ export const HomePage: React.FC = () => {
 
       {/* Section 09: Distribution Network */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold text-[#4F8A46]">Hệ thống phân phối toàn quốc (DEMO)</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-              Tìm đại lý hoặc đăng ký hợp tác theo khu vực
-            </h2>
+        <Reveal>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold text-[#4F8A46]">Hệ thống phân phối toàn quốc (DEMO)</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                Tìm đại lý hoặc đăng ký hợp tác theo khu vực
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/dealers" className="text-sm font-semibold text-[#174D35] hover:underline">
+                Xem tất cả {dealers.length} đại lý
+              </Link>
+              <Link to="/dealer-register" className="text-sm font-semibold text-[#795548] hover:underline">
+                Đăng ký mở đại lý
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/dealers" className="text-sm font-semibold text-[#174D35] hover:underline">
-              Xem tất cả 20 đại lý
-            </Link>
-            <Link to="/dealer-register" className="text-sm font-semibold text-[#795548] hover:underline">
-              Đăng ký mở đại lý
-            </Link>
-          </div>
-        </div>
+        </Reveal>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {regions.map((reg) => (
@@ -432,7 +526,7 @@ export const HomePage: React.FC = () => {
               key={reg}
               type="button"
               onClick={() => setSelectedRegion(reg)}
-              className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`btn-press rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
                 selectedRegion === reg
                   ? 'bg-[#174D35] text-white'
                   : 'border border-[#DDE2D3] bg-white text-[#4A5A50] hover:border-[#174D35]'
@@ -445,7 +539,7 @@ export const HomePage: React.FC = () => {
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredDealers.map((dealer) => (
-            <div key={dealer.id} className="rounded-xl border border-[#DDE2D3] bg-white p-5">
+            <div key={dealer.id} className="card-interactive rounded-xl border border-[#DDE2D3] bg-white p-5">
               <p className="text-xs text-[#68776D]">
                 {dealer.tier} · {dealer.province}
               </p>
@@ -460,35 +554,42 @@ export const HomePage: React.FC = () => {
       {/* Section 10: Academy Knowledge */}
       <section className="border-y border-[#DDE2D3] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold text-[#4F8A46]">Học viện nhà nông</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-                Kiến thức nông nghiệp & hướng dẫn kỹ thuật
-              </h2>
-            </div>
-            <Link to="/academy" className="text-sm font-semibold text-[#174D35] hover:underline">
-              Xem tất cả bài viết <ArrowRight className="inline h-4 w-4" />
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredArticles.map((art) => (
-              <Link
-                key={art.id}
-                to={`/news/${art.slug}`}
-                className="group overflow-hidden rounded-xl border border-[#DDE2D3] bg-[#F7F8F2]"
-              >
-                <MediaFrame mediaKey={art.imageKey} aspectClass="aspect-[4/3]" />
-                <div className="p-5">
-                  <p className="text-xs text-[#68776D]">
-                    {art.category} · {art.readTimeMinutes} phút đọc
-                  </p>
-                  <h3 className="mt-2 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
-                    {art.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-[#4A5A50]">{art.excerpt}</p>
-                </div>
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold text-[#4F8A46]">Học viện nhà nông</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                  Kiến thức nông nghiệp & hướng dẫn kỹ thuật
+                </h2>
+              </div>
+              <Link to="/academy" className="group inline-flex items-center gap-1 text-sm font-semibold text-[#174D35] hover:underline">
+                Xem tất cả bài viết <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
+            </div>
+          </Reveal>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featuredArticles.map((art, i) => (
+              <Reveal key={art.id} delayMs={i * 80}>
+                <Link
+                  to={`/news/${art.slug}`}
+                  className="card-interactive group block overflow-hidden rounded-xl border border-[#DDE2D3] bg-[#F7F8F2]"
+                >
+                  <MediaFrame
+                    mediaKey={art.imageKey}
+                    aspectClass="aspect-[4/3]"
+                    imgClassName="group-hover:scale-105"
+                  />
+                  <div className="p-5">
+                    <p className="text-xs text-[#68776D]">
+                      {art.category} · {art.readTimeMinutes} phút đọc
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold text-[#17251D] group-hover:text-[#174D35]">
+                      {art.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm text-[#4A5A50]">{art.excerpt}</p>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -496,114 +597,116 @@ export const HomePage: React.FC = () => {
 
       {/* Section 11: Consultation Lead Form */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-10 rounded-2xl border border-[#DDE2D3] bg-white p-6 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold text-[#4F8A46]">Đăng ký tư vấn kỹ thuật</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
-              Kết nối cùng đội ngũ kỹ sư và phát triển thị trường
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A5A50]">
-              Gửi thông tin cây trồng, khu vực canh tác hoặc nhu cầu nhập hàng số lượng lớn.
-              Yêu cầu của bạn sẽ được ghi nhận trực tiếp vào hệ thống CRM (DEMO).
-            </p>
-          </div>
-          <div className="lg:col-span-7">
-            {submitted ? (
-              <div className="flex flex-col items-start gap-3 rounded-xl border border-[#174D35]/20 bg-[#F7F8F2] p-6">
-                <CheckCircle2 className="h-6 w-6 text-[#174D35]" />
-                <h3 className="text-base font-semibold text-[#17251D]">
-                  Đã ghi nhận yêu cầu tư vấn (DEMO)
-                </h3>
-                <p className="text-sm text-[#4A5A50]">
-                  Thông tin đã được đưa vào CRM Pipeline trong Admin Console. Bạn có thể kiểm tra ngay tại mục /admin.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="text-sm font-semibold text-[#174D35] underline"
-                >
-                  Gửi yêu cầu khác
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleLeadSubmit} className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
-                    Họ và tên *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={leadForm.name}
-                    onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
-                    placeholder="Nguyễn Văn A"
-                    className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
-                    Số điện thoại *
-                  </label>
-                  <input
-                    required
-                    type="tel"
-                    value={leadForm.phone}
-                    onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
-                    placeholder="0900 xxx xxx"
-                    className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm tabular-nums focus:border-[#174D35] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
-                    Tỉnh / Thành phố
-                  </label>
-                  <input
-                    type="text"
-                    value={leadForm.region}
-                    onChange={(e) => setLeadForm({ ...leadForm, region: e.target.value })}
-                    placeholder="Ví dụ: Tiền Giang, Đắk Lắk"
-                    className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
-                    Nhu cầu hỗ trợ
-                  </label>
-                  <select
-                    value={leadForm.interest}
-                    onChange={(e) => setLeadForm({ ...leadForm, interest: e.target.value })}
-                    className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] bg-white px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
-                  >
-                    <option>Tư vấn dinh dưỡng cây trồng</option>
-                    <option>Yêu cầu báo giá trang trại / HTX</option>
-                    <option>Đăng ký hợp tác đại lý</option>
-                    <option>Hỗ trợ kỹ thuật sử dụng sản phẩm</option>
-                  </select>
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
-                    Ghi chú thêm (cây trồng, diện tích...)
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={leadForm.note}
-                    onChange={(e) => setLeadForm({ ...leadForm, note: e.target.value })}
-                    placeholder="Ví dụ: 2 ha sầu riêng đang chuẩn bị phục hồi sau thu hoạch..."
-                    className="w-full rounded-lg border border-[#DDE2D3] p-3.5 text-sm focus:border-[#174D35] focus:outline-none"
-                  />
-                </div>
-                <div className="sm:col-span-2">
+        <Reveal direction="scale">
+          <div className="grid gap-10 rounded-2xl border border-[#DDE2D3] bg-white p-6 sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold text-[#4F8A46]">Đăng ký tư vấn kỹ thuật</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17251D] sm:text-3xl">
+                Kết nối cùng đội ngũ kỹ sư và phát triển thị trường
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#4A5A50]">
+                Gửi thông tin cây trồng, khu vực canh tác hoặc nhu cầu nhập hàng số lượng lớn.
+                Yêu cầu của bạn sẽ được ghi nhận trực tiếp vào hệ thống CRM (DEMO).
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              {submitted ? (
+                <div className="flex flex-col items-start gap-3 rounded-xl border border-[#174D35]/20 bg-[#F7F8F2] p-6">
+                  <CheckCircle2 className="h-6 w-6 text-[#174D35]" />
+                  <h3 className="text-base font-semibold text-[#17251D]">
+                    Đã ghi nhận yêu cầu tư vấn (DEMO)
+                  </h3>
+                  <p className="text-sm text-[#4A5A50]">
+                    Thông tin đã được đưa vào CRM Pipeline trong Admin Console. Bạn có thể kiểm tra ngay tại mục /admin.
+                  </p>
                   <button
-                    type="submit"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-lg bg-[#174D35] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#103A27]"
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="text-sm font-semibold text-[#174D35] underline"
                   >
-                    Gửi yêu cầu tư vấn
+                    Gửi yêu cầu khác
                   </button>
                 </div>
-              </form>
-            )}
+              ) : (
+                <form onSubmit={handleLeadSubmit} className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
+                      Họ và tên *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      value={leadForm.name}
+                      onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                      placeholder="Nguyễn Văn A"
+                      className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
+                      Số điện thoại *
+                    </label>
+                    <input
+                      required
+                      type="tel"
+                      value={leadForm.phone}
+                      onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                      placeholder="0900 xxx xxx"
+                      className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm tabular-nums focus:border-[#174D35] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
+                      Tỉnh / Thành phố
+                    </label>
+                    <input
+                      type="text"
+                      value={leadForm.region}
+                      onChange={(e) => setLeadForm({ ...leadForm, region: e.target.value })}
+                      placeholder="Ví dụ: Tiền Giang, Đắk Lắk"
+                      className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
+                      Nhu cầu hỗ trợ
+                    </label>
+                    <select
+                      value={leadForm.interest}
+                      onChange={(e) => setLeadForm({ ...leadForm, interest: e.target.value })}
+                      className="min-h-[44px] w-full rounded-lg border border-[#DDE2D3] bg-white px-3.5 text-sm focus:border-[#174D35] focus:outline-none"
+                    >
+                      <option>Tư vấn dinh dưỡng cây trồng</option>
+                      <option>Yêu cầu báo giá trang trại / HTX</option>
+                      <option>Đăng ký hợp tác đại lý</option>
+                      <option>Hỗ trợ kỹ thuật sử dụng sản phẩm</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1.5 block text-xs font-medium text-[#17251D]">
+                      Ghi chú thêm (cây trồng, diện tích...)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={leadForm.note}
+                      onChange={(e) => setLeadForm({ ...leadForm, note: e.target.value })}
+                      placeholder="Ví dụ: 2 ha sầu riêng đang chuẩn bị phục hồi sau thu hoạch..."
+                      className="w-full rounded-lg border border-[#DDE2D3] p-3.5 text-sm focus:border-[#174D35] focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <button
+                      type="submit"
+                      className="btn-press inline-flex min-h-[46px] items-center justify-center rounded-lg bg-[#174D35] px-6 text-sm font-semibold text-white hover:bg-[#103A27]"
+                    >
+                      Gửi yêu cầu tư vấn
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </main>
   );

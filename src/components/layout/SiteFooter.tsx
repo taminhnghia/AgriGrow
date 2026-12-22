@@ -119,7 +119,10 @@ export const SiteFooter: React.FC = () => {
           <p>{branding.footerNote}</p>
           <div className="mt-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <p>© 2026 {branding.brandName} · {branding.taxCodeNote}</p>
-            <p>Chế độ vận hành hiện tại: DEMO MODE</p>
+            <p className="font-medium text-[#F7F8F2]">
+              Chế độ: DEMO MODE ·{' '}
+              <span className="text-[#D6A84B]">Powered by NEXO ONE</span>
+            </p>
           </div>
         </div>
       </div>

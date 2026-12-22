@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { BrandLogo } from '../common/BrandLogo';
+import { ScrollProgressBar } from '../common/Motion';
 
 interface MegaMenuGroup {
   id: string;
@@ -172,7 +173,7 @@ export const SiteHeader: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="absolute left-0 top-full pt-1">
+                  <div className="animate-menu-in absolute left-0 top-full pt-1">
                     <div
                       className={`grid gap-6 rounded-xl border border-[#DDE2D3] bg-white p-5 shadow-lg ${
                         menu.columns.length > 1 ? 'w-[540px] grid-cols-2' : 'w-[300px] grid-cols-1'
@@ -216,7 +217,7 @@ export const SiteHeader: React.FC = () => {
         <div className="flex items-center gap-3 shrink-0">
           <Link
             to={cartCount > 0 ? '/cart' : currentUser ? (currentUser.role === 'super_admin' || currentUser.role === 'sales_manager' ? '/admin' : currentUser.role === 'dealer' ? '/dealer-portal' : '/account') : '/login'}
-            className="hidden items-center justify-center rounded-lg bg-[#174D35] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#103A27] lg:inline-flex"
+            className="btn-press hidden items-center justify-center rounded-lg bg-[#174D35] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#103A27] lg:inline-flex"
           >
             {cartCount > 0
               ? `Giỏ hàng (${cartCount})`
@@ -239,6 +240,7 @@ export const SiteHeader: React.FC = () => {
           </button>
         </div>
       </div>
+      <ScrollProgressBar />
 
       {/* Mobile Full Drawer */}
       {mobileOpen && (

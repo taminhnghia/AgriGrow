@@ -16,6 +16,9 @@ export const AboutPage: React.FC = () => {
         {branding.brandName} được thiết kế theo mô hình nền tảng nông nghiệp thông minh, kết nối minh bạch
         giữa hoạt động sản xuất, nhập khẩu, phân phối phân bón và hỗ trợ kỹ thuật đồng ruộng tại Việt Nam.
       </p>
+      <p className="mt-2 text-sm font-medium text-[#174D35]">
+        Dự án số hóa <span className="text-[#795548]">·</span> Powered by NEXO ONE
+      </p>
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <MediaFrame mediaKey="hero" aspectClass="aspect-[16/10]" className="rounded-xl border border-[#DDE2D3]" />
